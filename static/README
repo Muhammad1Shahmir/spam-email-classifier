@@ -1,0 +1,15 @@
+# Spam Email Classifier
+
+A machine learning web application that detects spam messages using Naive Bayes and Flask.
+
+## Features
+- Spam/Ham prediction
+- Confidence percentage
+- Prediction history
+- Modern UI
+
+## Technologies Used
+- Python
+- Flask
+- Scikit-learn
+- HTML/CSS

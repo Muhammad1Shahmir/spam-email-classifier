@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Spam Email Classifier</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Uzma Zaidi's Spam Email Detector</h1>
+
+        <form method="POST">
+
+            <textarea
+                name="message"
+                placeholder="Type your message here..."
+                required></textarea>
+
+            <button type="submit">Analyze Message</button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result {{ result_class }}">
+
+            <h2>{{ prediction }}</h2>
+
+            <p>Confidence: {{ confidence }}</p>
+
+        </div>
+
+        {% endif %}
+
+        {% if history %}
+
+        <div class="history">
+
+            <h3>Recent Predictions</h3>
+
+            {% for item in history %}
+
+            <div class="history-item {{ item.class }}">
+
+                <p><strong>Message:</strong> {{ item.message }}</p>
+
+                <p><strong>Result:</strong> {{ item.prediction }}</p>
+
+                <p><strong>Confidence:</strong> {{ item.confidence }}</p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
